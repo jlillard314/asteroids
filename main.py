@@ -30,7 +30,7 @@ def main():
 
     # Initialization
     my_field = AsteroidField()
-    P1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    P1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2) #P1 is player 1
 
     #below this starts the "game loop"
     while True:
@@ -40,11 +40,25 @@ def main():
                return
         screen.fill("black")
         updatable.update(dt)
+
+        #check for shot/asteroid collisions:
+        for each_asteroid in asteroids:
+            for each_shot in shots:
+                if (each_shot.collides_with(each_asteroid)):
+                    log_event("asteroid_shot")
+                    #call kill() for both items to remove them from game.
+                    each_shot.kill()
+                    each_asteroid.kill()
+        #end  shot/asteroid collision check.
+
+        #check for player collision
         for each_asteroid in asteroids:
             if (P1.collides_with(each_asteroid)):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+        #end player collision check.
+
         for sprite in drawable:
             sprite.draw(screen)
         pygame.display.flip()
