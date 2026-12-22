@@ -48,7 +48,7 @@ def main():
                     log_event("asteroid_shot")
                     #call kill() for both items to remove them from game.
                     each_shot.kill()
-                    each_asteroid.kill()
+                    each_asteroid.split()
         #end  shot/asteroid collision check.
 
         #check for player collision
